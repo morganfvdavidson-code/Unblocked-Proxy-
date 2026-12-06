@@ -16,45 +16,49 @@ form.addEventListener("submit", async (event) => {
 
   const url = urlInput.value.trim();
 
-  if (!url) return;
-
-  message.textContent = "Loading website...";
-  goButton.disabled = true;
+  message.textContent = "Loading...";
   preview.textContent = "Please wait...";
+  goButton.disabled = true;
 
   try {
     const response = await fetch(API_URL, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ url })
     });
 
-    const data = await response.json();
+    const raw = await response.text();
+
+    let data;
+    try {
+      data = JSON.parse(raw);
+    } catch {
+      throw new Error(
+        "Server returned HTML instead of JSON. HTTP " +
+        response.status + ". Check the Render service."
+      );
+    }
 
     if (!response.ok) {
-      throw new Error(data.detail || "Could not load this website.");
+      throw new Error(data.detail || "Request failed.");
     }
 
     loadedUrl = url;
     currentUrl.textContent = url;
-    message.textContent = "Website loaded successfully!";
+    message.textContent = "Website loaded!";
     openTab.disabled = false;
-
-    preview.replaceChildren();
 
     const heading = document.createElement("h2");
     heading.textContent = data.title || "Website";
 
-    const content = document.createElement("p");
-    content.textContent = data.text || "No text was found.";
+    const paragraph = document.createElement("p");
+    paragraph.textContent = data.text || "No text found.";
 
-    preview.append(heading, content);
+    preview.replaceChildren(heading, paragraph);
 
   } catch (error) {
-    message.textContent = "Error: " + error.message;
-    preview.textContent = "The website could not be loaded.";
+    message.textContent = error.message;
+    preview.textContent = "Unable to load the preview.";
     openTab.disabled = true;
   } finally {
     goButton.disabled = false;
