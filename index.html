@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8fafc">
+  <title>Clearview Web Viewer</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Clearview home"><span class="brand-mark">C</span> Clearview</a>
+      <span class="status"><i></i> Approved-site viewer</span>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">A simple web utility</p>
+      <h1>View approved websites<br><span>in one clean place.</span></h1>
+      <p class="intro">Enter a URL from the site's approved list. This demo only fetches domains configured by the site administrator.</p>
+
+      <form id="viewer-form" class="url-form">
+        <label class="sr-only" for="url">Website URL</label>
+        <span class="url-icon">↗</span>
+        <input id="url" name="url" type="url" placeholder="https://example.com" autocomplete="url" required>
+        <button type="submit" id="go-button">Open <span aria-hidden="true">→</span></button>
+      </form>
+      <p id="message" class="message" role="status">Only administrator-approved domains can be viewed.</p>
+    </section>
+
+    <section class="viewer-card" aria-label="Website preview">
+      <div class="viewer-head">
+        <div class="window-dots"><b></b><b></b><b></b></div>
+        <div id="current-url" class="current-url">Your preview will appear here</div>
+        <button id="open-tab" class="icon-button" type="button" disabled title="Open original website">↗</button>
+      </div>
+      <div id="preview" class="preview">
+        <div class="empty-state">
+          <div class="empty-icon">◎</div>
+          <h2>Ready when you are</h2>
+          <p>Enter an approved website address above to load a text preview.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>Clearview Web Viewer</span>
+      <span>Use only where you have permission.</span>
+    </footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
